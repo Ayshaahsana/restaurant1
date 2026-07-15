@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Outfit", sans-serif;
+  
+  --color-gold-50: #fbf8f3;
+  --color-gold-100: #f5ecd9;
+  --color-gold-200: #ecd7b1;
+  --color-gold-300: #dfba82;
+  --color-gold-400: #d19754;
+  --color-gold-500: #c5a880; /* Base luxury gold */
+  --color-gold-600: #a78759;
+  --color-gold-700: #88683f;
+  --color-gold-800: #6a4d2b;
+  --color-gold-900: #4f361c;
+  
+  --color-charcoal-900: #121212;
+  --color-charcoal-950: #0a0a0a;
+}
+
+/* Global resets & luxury overrides */
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+  color: #f5ecd9; /* Warm ivory text default */
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #050505;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #c5a880;
+  color: #050505;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a880;
+}
+
+/* Luxury Utilities */
+.text-serif {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f5ecd9 0%, #c5a880 50%, #88683f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #dfba82 0%, #c5a880 50%, #88683f 100%);
+}
+
+.border-gold-glow {
+  box-shadow: 0 0 15px rgba(197, 168, 128, 0.15);
+}
+
+.glassmorphism {
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(197, 168, 128, 0.1);
+}
+
+/* Hide scrollbars but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Luxury gold line hover effect */
+.hover-gold-line {
+  position: relative;
+}
+.hover-gold-line::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -4px;
+  left: 0;
+  background-color: #c5a880;
+  transform-origin: bottom right;
+  transition: transform 0.4s ease-out;
+}
+.hover-gold-line:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Custom noise overlay to give editorial/cinematic texture */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  content: "";
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 9999;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
